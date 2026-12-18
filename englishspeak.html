@@ -1,281 +1,284 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <title>English Quest · Fale em voz alta</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <style>
-    :root {
-      --bg:#f6f7fb; --card:#fff; --tx:#1d2433; --mu:#667; --pr:#5b5bf0;
-      --ok:#1fa971; --no:#e5484d; --bd:#e3e6ef;
-    }
-    @media (prefers-color-scheme:dark) {
-      :root {
-        --bg:#12141c; --card:#1c1f2b; --tx:#eef0f7; --mu:#9aa0b5;
-        --bd:#2c3042; --pr:#8383ff;
-      }
-    }
-    * { box-sizing:border-box; }
-    body {
-      margin:0; background:var(--bg); color:var(--tx);
-      font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
-    }
-    main { max-width:480px; margin:0 auto; padding:16px; }
-    .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
-    .pill {
-      background:var(--card); border:1px solid var(--bd); border-radius:99px;
-      padding:6px 12px; font-weight:700; font-size:13px;
-    }
-    .card {
-      background:var(--card); border:1px solid var(--bd); border-radius:16px;
-      padding:18px; margin-bottom:12px;
-    }
-    h1 { font-size:22px; margin:0 0 6px; }
-    small { color:var(--mu); }
-    .lv { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
-    .lv button {
-      flex:1; min-width:44px; padding:9px 0; border-radius:10px;
-      border:1px solid var(--bd); background:var(--card); color:var(--tx);
-      font-weight:700; cursor:pointer;
-    }
-    .lv button.on { background:var(--pr); color:#fff; border-color:var(--pr); }
-    .bar { height:8px; background:var(--bd); border-radius:9px; overflow:hidden; margin-bottom:14px; }
-    .bar i { display:block; height:100%; background:var(--pr); transition:width .3s; }
-    .phrase { font-size:22px; font-weight:700; line-height:1.35; margin:6px 0; }
-    .ipa { font-size:14px; color:var(--mu); margin:4px 0 14px; }
-    .opt {
-      display:block; width:100%; padding:14px; margin:8px 0; border-radius:12px;
-      border:2px solid var(--bd); background:var(--card); color:var(--tx);
-      font-size:16px; font-weight:600; cursor:pointer; text-align:center;
-    }
-    .opt.pr { border-color:var(--pr); color:var(--pr); }
-    .opt.ok { border-color:var(--ok); background:color-mix(in srgb,var(--ok) 15%,transparent); }
-    .opt.no { border-color:var(--no); background:color-mix(in srgb,var(--no) 15%,transparent); }
-    .opt:disabled { opacity:.65; cursor:not-allowed; }
-    .fb { margin-top:12px; padding:12px; border-radius:12px; background:var(--bg); font-size:14px; }
-    .next {
-      width:100%; margin-top:12px; padding:14px; border:0; border-radius:12px;
-      background:var(--pr); color:#fff; font-weight:700; font-size:16px; cursor:pointer;
-    }
-    .row { display:flex; gap:8px; }
-    .row .opt { margin:8px 0; }
-  </style>
+<meta charset="utf-8">
+<title>English Quest · Fale em voz alta</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--mu:#5f687d;--pr:#5b5bf0;--ok:#1fa971;--no:#e5484d;--bd:#e3e6ef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#12141c;--card:#1c1f2b;--tx:#eef0f7;--mu:#9aa0b5;--bd:#2c3042;--pr:#8383ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+main{max-width:480px;margin:0 auto;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px}
+.pill{background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:6px 12px;font-weight:700;font-size:13px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:12px}
+h1{font-size:22px;margin:0 0 6px}
+small{color:var(--mu)}
+.lv{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px}
+.lv button{flex:1;min-width:44px;padding:9px 0;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:700;cursor:pointer}
+.lv button.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--pr);transition:width .3s}
+.phrase{font-size:22px;font-weight:700;line-height:1.35;margin:6px 0}
+.ipa{font-size:14px;color:var(--mu);margin:4px 0 14px}
+.opt{display:block;width:100%;padding:14px;margin:8px 0;border-radius:12px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font-size:16px;font-weight:600;cursor:pointer;text-align:center}
+.opt.pr{border-color:var(--pr);color:var(--pr)}
+.opt.ok{border-color:var(--ok)}
+.opt:disabled{opacity:.6;cursor:not-allowed}
+.row{display:flex;gap:8px}.row .opt{margin:8px 0}
+.fb{margin-top:12px;padding:12px;border-radius:12px;background:var(--bg);font-size:14px}
+.next{width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;background:var(--pr);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+.next.alt{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.w{padding:0 2px;border-radius:4px}
+.w.ok{color:var(--ok)}.w.no{color:var(--no);text-decoration:underline}
+.warn{background:color-mix(in srgb,var(--no) 12%,transparent);border:1px solid var(--no);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.warn a{color:var(--pr);font-weight:700}
+ul.miss{padding-left:18px;margin:8px 0;text-align:left}
+</style>
 </head>
 <body>
-  <main id="app"></main>
-  <script>
-    const LV = ["A1","A2","B1","B2","C1","C2"];
+<main id="app"></main>
+<script>
+const LV=["A1","A2","B1","B2","C1","C2"];
+const SESSION=8;
 
-    const SPEAK = {
-      A1: [
-        ["Nice to meet you", "Prazer em conhecê-lo", "naiss tu mit iúu"],
-        ["Where is the bathroom", "Onde fica o banheiro", "uér iz dá báthrum"],
-        ["I would like a coffee", "Eu gostaria de um café", "ai wud laik a cófi"],
-        ["Can you help me", "Você pode me ajudar", "kan iú rép mi"],
-        ["How much is it", "Quanto custa", "rau mâtch iz it"],
-        ["I don't understand", "Não entendi", "ai dount anderstând"]
-      ],
-      A2: [
-        ["I went to the beach yesterday", "Eu fui à praia ontem", "ai uênt tu dá bitch iésterdei"],
-        ["Could I see the menu, please", "Posso ver o cardápio, por favor", "kud ai síi dá mêniu plíiz"],
-        ["She is taller than her brother", "Ela é mais alta que o irmão", "xí iz tóler dán rãr brâder"],
-        ["What time does the bus leave", "A que horas o ônibus sai", "uót taim dâz dá bâs líiv"],
-        ["I am going to travel next month", "Eu vou viajar no mês que vem", "ai ém gouin tu trável nékst mânth"],
-        ["I have a reservation for two nights", "Tenho uma reserva para duas noites", "ai rév a rézerveixon fór túu naits"]
-      ],
-      B1: [
-        ["If it rains, I will stay at home", "Se chover, ficarei em casa", "if it reins ai uil stei ét roum"],
-        ["I have lived here since 2020", "Moro aqui desde 2020", "ai rév livd ríer sins tuênti tuênti"],
-        ["You mustn't smoke in this area", "Você não pode fumar nesta área", "iú mâsnt smouk in dis éria"],
-        ["Could you repeat that more slowly", "Você poderia repetir mais devagar", "kud iú ripíit dát mór slouli"],
-        ["I am looking forward to seeing you", "Estou ansioso para ver você", "ai ém lukin fórwerd tu síiin iú"],
-        ["While I was cooking, the phone rang", "Enquanto eu cozinhava, o telefone tocou", "uail ai uóz kukin dá foun rêng"]
-      ],
-      B2: [
-        ["I wish I had more free time", "Eu queria ter mais tempo livre", "ai uix ai réd mór fríi taim"],
-        ["He suggested leaving early tomorrow", "Ele sugeriu sair cedo amanhã", "rí sadjéstid líivin ãrli tumórou"],
-        ["The report will be finished by Friday", "O relatório ficará pronto até sexta", "dá ripórt uil bi fínixt bai fraidei"],
-        ["Despite the traffic, we arrived on time", "Apesar do trânsito, chegamos na hora", "dispait dá tráfik uí arraivd ón taim"],
-        ["She wouldn't have missed the flight", "Ela não teria perdido o voo", "xí uudnt rév mist dá flait"],
-        ["It's worth checking the details again", "Vale a pena conferir os detalhes de novo", "its uãrth tchékin dá díteilz aguén"]
-      ],
-      C1: [
-        ["Hardly had I arrived when it began to rain", "Mal tinha chegado quando começou a chover", "rárdli réd ai arraivd uên it biguén tu rein"],
-        ["Not only was he late, but he forgot the files", "Ele não só atrasou como esqueceu os arquivos", "nót ounli uóz rí leit bât rí fergót dá failz"],
-        ["She insisted on paying for the entire meal", "Ela insistiu em pagar a refeição inteira", "xí insístid ón peiin fór dá intáier míil"],
-        ["Had I known earlier, I would have helped", "Se eu soubesse antes, teria ajudado", "réd ai noun ãrlier ai uud rév rélpt"],
-        ["The project turned out far better than expected", "O projeto saiu muito melhor que o esperado", "dá pródjekt tãrnd aut fár béter dán ikspéktid"],
-        ["Little did they know what awaited them", "Mal sabiam eles o que os aguardava", "lítel did dei nou uót aueitid dem"]
-      ],
-      C2: [
-        ["Were it not for your help, I would have failed", "Não fosse pela sua ajuda, eu teria falhado", "uãr it nót fór iór rélp ai uud rév feild"],
-        ["No sooner had he sat down than the phone rang", "Mal ele se sentou e o telefone tocou", "nou súuner réd rí sát daun dán dá foun rêng"],
-        ["The proposal, whose merits are clear, was rejected", "A proposta, cujos méritos são claros, foi rejeitada", "dá prapouzel rúz mérits ár klíer uóz ridjéktid"],
-        ["Seldom do we encounter such a thorough analysis", "Raramente encontramos uma análise tão minuciosa", "séldom du uí inkaunter sâtch a thârou anélisis"],
-        ["By no means should this be taken for granted", "De modo algum isso deve ser tomado como garantido", "bai nou míinz xud dis bi teiken fór gréntid"],
-        ["So compelling was her argument that no one objected", "Tão convincente foi o argumento que ninguém objetou", "sou kompélin uóz rãr árguiumênt dát nou uân obdjéktid"]
-      ]
-    };
+const SPEAK={
+A1:[
+["Nice to meet you","Prazer em conhecê-lo","naiss tu mit iúu"],
+["Where is the bathroom","Onde fica o banheiro","uér iz dá báthrum"],
+["I would like a coffee","Eu gostaria de um café","ai wud laik a cófi"],
+["Can you help me","Você pode me ajudar","kan iú rép mi"],
+["How much is it","Quanto custa","rau mâtch iz it"],
+["I don't understand","Não entendi","ai dount anderstând"],
+["My name is Ana","Meu nome é Ana","mai neim iz Ana"],
+["I live in Recife","Eu moro em Recife","ai liv in Récife"],
+["Good morning, how are you","Bom dia, como vai você","gud mórnin rau ár iú"],
+["I like coffee with milk","Eu gosto de café com leite","ai laik cófi uíz milk"],
+["Thank you very much","Muito obrigado","thénk iú véri mâtch"],
+["See you tomorrow","Até amanhã","sí iú tumórou"]
+],
+A2:[
+["I went to the beach yesterday","Eu fui à praia ontem","ai uênt tu dá bitch iésterdei"],
+["Could I see the menu, please","Posso ver o cardápio, por favor","kud ai síi dá mêniu plíiz"],
+["She is taller than her brother","Ela é mais alta que o irmão","xí iz tóler dán rãr brâder"],
+["What time does the bus leave","A que horas o ônibus sai","uót taim dâz dá bâs líiv"],
+["I am going to travel next month","Eu vou viajar no mês que vem","ai ém gouin tu trável nékst mânth"],
+["I have a reservation for two nights","Tenho uma reserva para duas noites","ai rév a rézerveixon fór túu naits"],
+["I'm going to visit my family","Vou visitar minha família","aim gouin tu vízit mai fámili"],
+["Can I pay by credit card","Posso pagar com cartão de crédito","kan ai pei bai krédit kard"],
+["Turn left at the corner","Vire à esquerda na esquina","târn left ét dá kórner"],
+["I didn't sleep well last night","Não dormi bem ontem à noite","ai dídnt slíip uél lést nait"],
+["Do you have any vegetarian dishes","Vocês têm pratos vegetarianos","du iú rév êni vedjetérian díshiz"],
+["It's colder than yesterday","Está mais frio que ontem","its kôlder dán iésterdei"]
+],
+B1:[
+["If it rains, I will stay at home","Se chover, ficarei em casa","if it reins ai uil stei ét roum"],
+["I have lived here since 2020","Moro aqui desde 2020","ai rév livd ríer sins tuênti tuênti"],
+["You mustn't smoke in this area","Você não pode fumar nesta área","iú mâsnt smouk in dis éria"],
+["Could you repeat that more slowly","Você poderia repetir mais devagar","kud iú ripíit dát mór slouli"],
+["I am looking forward to seeing you","Estou ansioso para ver você","ai ém lukin fórwerd tu síiin iú"],
+["While I was cooking, the phone rang","Enquanto eu cozinhava, o telefone tocou","uail ai uóz kukin dá foun rêng"],
+["I used to play soccer every weekend","Eu jogava futebol todo fim de semana","ai iúst tu plei sóker évri uíkend"],
+["The movie was so good that I watched it twice","O filme foi tão bom que assisti duas vezes","dá múvi uóz sou gud dát ai uótcht it tuais"],
+["If I were you, I would accept the offer","Se eu fosse você, aceitaria a oferta","if ai uãr iú ai uud aksépt di ófer"],
+["She has been working here for three years","Ela trabalha aqui há três anos","xí réz bin uãrkin ríer fór thrí iérz"],
+["I'm not used to getting up so early","Não estou acostumado a acordar tão cedo","aim nót iúst tu guétin âp sou ãrli"],
+["Could you tell me where the station is","Você poderia me dizer onde fica a estação","kud iú tél mi uér dá stêixon iz"]
+],
+B2:[
+["I wish I had more free time","Eu queria ter mais tempo livre","ai uix ai réd mór fríi taim"],
+["He suggested leaving early tomorrow","Ele sugeriu sair cedo amanhã","rí sadjéstid líivin ãrli tumórou"],
+["The report will be finished by Friday","O relatório ficará pronto até sexta","dá ripórt uil bi fínixt bai fraidei"],
+["Despite the traffic, we arrived on time","Apesar do trânsito, chegamos na hora","dispait dá tráfik uí arraivd ón taim"],
+["She wouldn't have missed the flight","Ela não teria perdido o voo","xí uudnt rév mist dá flait"],
+["It's worth checking the details again","Vale a pena conferir os detalhes de novo","its uãrth tchékin dá díteilz aguén"],
+["I would have called you if I had known","Eu teria ligado se soubesse","ai uud rév kóld iú if ai réd noun"],
+["The meeting has been postponed until Monday","A reunião foi adiada até segunda","dá mítin réz bin poustpound ântil mândei"],
+["She is said to be the best in her field","Dizem que ela é a melhor da área","xí iz sed tu bi dá bést in rãr fíld"],
+["I'd rather stay home than go out tonight","Prefiro ficar em casa a sair hoje","aid ráder stei roum dán gou aut tunait"],
+["He had his car repaired last week","Ele mandou consertar o carro semana passada","rí réd ríz kár ripérd lést uík"],
+["Whether we like it or not, things will change","Gostemos ou não, as coisas vão mudar","uéder uí laik it ór nót thingz uil tcheindj"]
+],
+C1:[
+["Hardly had I arrived when it began to rain","Mal tinha chegado quando começou a chover","rárdli réd ai arraivd uên it biguén tu rein"],
+["Not only was he late, but he forgot the files","Ele não só atrasou como esqueceu os arquivos","nót ounli uóz rí leit bât rí fergót dá failz"],
+["She insisted on paying for the entire meal","Ela insistiu em pagar a refeição inteira","xí insístid ón peiin fór dí intáier míil"],
+["Had I known earlier, I would have helped","Se eu soubesse antes, teria ajudado","réd ai noun ãrlier ai uud rév rélpt"],
+["The project turned out far better than expected","O projeto saiu muito melhor que o esperado","dá pródjekt tãrnd aut fár béter dán ikspéktid"],
+["Little did they know what awaited them","Mal sabiam eles o que os aguardava","lítel did dei nou uót aueitid dem"],
+["I can't help feeling that something is wrong","Não consigo deixar de sentir que algo está errado","ai ként rélp fílin dát sâmthin iz rón"],
+["Under no circumstances should you share your password","Em nenhuma circunstância compartilhe sua senha","ânder nou sãrkamstânsiz xud iú xér iór péssuãrd"],
+["It goes without saying that quality matters","Nem precisa dizer que a qualidade importa","it gouz uidáut seiin dát kuóliti méterz"],
+["Having finished the report, she left the office","Tendo terminado o relatório, ela saiu do escritório","révin fínixt dá ripórt xí left di ófis"],
+["The more I practise, the more confident I feel","Quanto mais pratico, mais confiante me sinto","dá mór ai prékitis dá mór cónfident ai fíl"],
+["Scarcely had the meeting started when the power went out","Mal a reunião começou e acabou a luz","skérsli réd dá mítin stártid uên dá páuer uént aut"]
+],
+C2:[
+["Were it not for your help, I would have failed","Não fosse pela sua ajuda, eu teria falhado","uãr it nót fór iór rélp ai uud rév feild"],
+["No sooner had he sat down than the phone rang","Mal ele se sentou e o telefone tocou","nou súuner réd rí sét daun dán dá foun rêng"],
+["The proposal, whose merits are clear, was rejected","A proposta, cujos méritos são claros, foi rejeitada","dá prapouzel rúz mérits ár klíer uóz ridjéktid"],
+["Seldom do we encounter such a thorough analysis","Raramente encontramos uma análise tão minuciosa","séldom du uí inkáunter sâtch a thârou anélisis"],
+["By no means should this be taken for granted","De modo algum isso deve ser tomado como garantido","bai nou míinz xud dis bi teiken fór gréntid"],
+["So compelling was her argument that no one objected","Tão convincente foi o argumento que ninguém objetou","sou kompélin uóz rãr árguiumênt dát nou uân obdjéktid"],
+["Notwithstanding the setbacks, the team persevered","Apesar dos contratempos, a equipe perseverou","nótuidstândin dá sétbaks dá tim persivérd"],
+["Rarely does one encounter such unwavering commitment","Raramente se vê tamanho comprometimento","réarli dâz uân inkáunter sâtch ânuêiverin kamítment"],
+["Had it not been for her intervention, we would have lost everything","Não fosse a intervenção dela, teríamos perdido tudo","réd it nót bin fór rãr intervênchon uí uud rév lóst évrithin"],
+["The ramifications of this decision are far-reaching","As ramificações desta decisão são de longo alcance","dá ramifikêixonz óv dis disijon ár fár ríchin"],
+["Scarcely anyone anticipated such a dramatic turn of events","Quase ninguém previu uma virada tão dramática","skérsli éni uân entísipeitid sâtch a dramátik tãrn óv ivénts"],
+["She has an uncanny knack for defusing tense situations","Ela tem um talento incrível para acalmar situações tensas","xí réz an ânkâni nék fór difiuzin tens sitchuêixonz"]
+]
+};
 
-    const $ = document.getElementById("app");
-    const params = new URLSearchParams(window.location.search);
-    const urlLv = (params.get("lv") || "").toUpperCase();
-    const urlQ = (params.get("q") || "").trim();
+const $=document.getElementById("app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const sh=a=>[...a].sort(()=>Math.random()-.5);
+const params=new URLSearchParams(location.search);
+const urlLv=(params.get("lv")||"").toUpperCase();
+let pendingQ=(params.get("q")||"").trim().slice(0,200);
+let lvNow=LV.includes(urlLv)?urlLv:"A1";
 
-    let currentLv = LV.includes(urlLv) ? urlLv : "A1";
-    let list = [];
-    let idx = 0;
-    let okCount = 0;
-    let rec = null;
+const KEY="eq_speak";
+let ST={seen:{},ok:{},streak:0,last:"",today:0,todayDate:""};
+try{Object.assign(ST,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const dk=()=>new Date().toDateString();
+if(ST.todayDate!==dk()){ST.todayDate=dk();ST.today=0}
+function touch(){const d=dk();if(ST.last!==d){const y=new Date(Date.now()-864e5).toDateString();ST.streak=ST.last===y?ST.streak+1:1;ST.last=d}}
 
-    const norm = s => s.toLowerCase().replace(/[^a-z0-9' ]/g, "").split(/\s+/).filter(Boolean);
-    const hasSR = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+const hasSR=!!SRC;
+let embedded=false;try{embedded=window.top!==window.self}catch(e){embedded=true}
+const norm=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]/g,"").split(/\s+/).filter(Boolean);
 
-    function buildList(lv) {
-      const items = [...SPEAK[lv]];
-      if (urlQ && lv === currentLv) {
-        const found = items.findIndex(x => x[0].toLowerCase() === urlQ.toLowerCase());
-        if (found > -1) {
-          const [picked] = items.splice(found, 1);
-          items.unshift(picked);
-        } else {
-          items.unshift([urlQ, "Frase enviada pelo English Quest", ""]);
-        }
-      }
-      return items;
+let list=[],idx=0,okCount=0,missed=[],cur={},rec=null;
+
+function buildList(lv){
+  const pool=SPEAK[lv];
+  let seen=ST.seen[lv]=ST.seen[lv]||[];
+  let un=sh(pool.filter(x=>!seen.includes(x[0])));
+  let items=un.slice(0,SESSION);
+  if(items.length<SESSION){
+    ST.seen[lv]=seen=[];
+    const rest=sh(pool.filter(x=>!items.includes(x)));
+    items=items.concat(rest.slice(0,SESSION-items.length));
+  }
+  items.forEach(x=>{if(!seen.includes(x[0]))seen.push(x[0])});
+  if(pendingQ&&lv===lvNow){
+    const f=items.findIndex(x=>x[0].toLowerCase()===pendingQ.toLowerCase());
+    if(f>-1){const[p]=items.splice(f,1);items.unshift(p)}
+    else{const g=pool.find(x=>x[0].toLowerCase()===pendingQ.toLowerCase());items.unshift(g||[pendingQ,"Frase enviada pelo English Quest",""])}
+    pendingQ=null;
+  }
+  save();
+  return items;
+}
+
+function stopRec(){if(rec){try{rec.abort()}catch(e){}rec=null}}
+function selectLv(lv,customList){
+  stopRec();lvNow=lv;idx=0;okCount=0;missed=[];
+  list=customList||buildList(lv);
+  render();
+}
+
+function header(){
+  const warn=embedded?`<div class="warn">O microfone pode ficar bloqueado dentro de outra página. <a href="${esc(location.href)}" target="_blank" rel="noopener">Abra esta página em uma aba nova</a>.</div>`:"";
+  return `<div class="top"><b>🎤 English Quest · Fala</b><span><span class="pill">🔥 ${ST.streak}</span> <span class="pill">Hoje: ${ST.today}</span></span></div>`
+  +warn
+  +`<div class="card" style="padding:12px 14px"><small>Escolha o nível</small><div class="lv">${LV.map(l=>`<button class="${l===lvNow?"on":""}" onclick="selectLv('${l}')">${l}</button>`).join("")}</div><small>Dominadas em ${lvNow}: ${(ST.ok[lvNow]||[]).length}/${SPEAK[lvNow].length}</small></div>`;
+}
+
+function say(text,rate){
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=rate;speechSynthesis.speak(u)}catch(e){}
+}
+
+function finish(){
+  const total=list.length;
+  $.innerHTML=header()+`<div class="card" style="text-align:center"><h1>🎉 Sessão concluída!</h1><p class="phrase">${okCount}/${total} frases</p><small>Nível ${lvNow}</small>`
+  +(missed.length?`<p><b>Para praticar mais:</b></p><ul class="miss">${missed.map(m=>`<li>${esc(m[0])}</li>`).join("")}</ul><button class="next" id="again">Repetir as difíceis</button>`:`<p>Todas as frases foram dominadas.</p>`)
+  +`<button class="next ${missed.length?"alt":""}" id="newS">Nova sessão (${lvNow})</button></div>`;
+  const a=document.getElementById("again");
+  if(a)a.onclick=()=>selectLv(lvNow,[...missed]);
+  document.getElementById("newS").onclick=()=>selectLv(lvNow);
+}
+
+function render(){
+  if(idx>=list.length)return finish();
+  const[en,pt,tip]=list[idx];
+  cur={good:false,tries:0};
+  $.innerHTML=header()
+  +`<div class="bar"><i style="width:${idx/list.length*100}%"></i></div>`
+  +`<div class="card"><small>Frase ${idx+1} de ${list.length}</small><div class="phrase" id="ph">${esc(en)}</div><div class="ipa">${esc(pt)}${tip?` · <i>${esc(tip)}</i>`:""}</div>`
+  +`<div class="row"><button class="opt" id="hear">🔊 Ouvir</button><button class="opt" id="slow">🐢 Lento</button></div>`
+  +(hasSR?`<button class="opt pr" id="mic">🎤 Falar agora</button>`:`<div class="row"><button class="opt ok" id="selfOk">✅ Consegui falar</button><button class="opt" id="selfNo">🔁 Preciso praticar</button></div>`)
+  +`<div id="fb" class="fb" aria-live="polite">Ouça a frase e depois toque em <b>${hasSR?"Falar agora":"uma opção"}</b>.</div></div>`;
+  document.getElementById("hear").onclick=()=>say(en,.95);
+  document.getElementById("slow").onclick=()=>say(en,.7);
+  if(hasSR)document.getElementById("mic").onclick=listen;
+  else{
+    document.getElementById("selfOk").onclick=()=>result(true,"Excelente! Continue praticando.");
+    document.getElementById("selfNo").onclick=()=>result(false,"Sem problemas: ouça devagar e repita.");
+  }
+}
+
+function result(good,html,noRetry){
+  const fb=document.getElementById("fb");
+  const en=list[idx][0];
+  cur.tries++;
+  if(good){
+    missed=missed.filter(m=>m[0]!==en);
+    if(!cur.good){
+      cur.good=true;okCount++;
+      const arr=ST.ok[lvNow]=ST.ok[lvNow]||[];
+      if(!arr.includes(en))arr.push(en);
+      touch();ST.today++;save();
     }
+  }else if(!missed.some(m=>m[0]===en)&&!cur.good)missed.push(list[idx]);
+  const mic=document.getElementById("mic");
+  if(mic){mic.disabled=true;mic.textContent="🎤 Falar agora"}
+  fb.innerHTML=html
+   +(good||noRetry?"":`<button class="next alt" id="retry">🔁 Tentar de novo</button>`)
+   +`<button class="next" id="nxt">${good?"Continuar":"Continuar mesmo assim"}</button>`;
+  document.getElementById("nxt").onclick=()=>{idx++;render()};
+  const r=document.getElementById("retry");
+  if(r)r.onclick=()=>{fb.textContent="Ouça de novo e fale com calma.";if(mic)mic.disabled=false;document.getElementById("ph").innerHTML=esc(en)};
+}
 
-    function selectLv(lv) {
-      if (rec) { try { rec.stop(); } catch (e) {} rec = null; }
-      currentLv = lv;
-      list = buildList(lv);
-      idx = 0;
-      okCount = 0;
-      render();
-    }
+function listen(){
+  const mic=document.getElementById("mic");
+  const en=list[idx][0];
+  stopRec();
+  rec=new SRC();rec.lang="en-US";rec.interimResults=false;rec.maxAlternatives=3;
+  mic.disabled=true;mic.textContent="🎧 Ouvindo...";
+  let got=false;
+  rec.onresult=e=>{
+    got=true;
+    const alts=[...e.results[0]].map(a=>a.transcript);
+    const target=en.split(/\s+/).map(w=>({w,n:norm(w)[0]||""}));
+    let best=null;
+    alts.forEach(t=>{
+      const heard=norm(t);
+      const marks=target.map(x=>!x.n||heard.includes(x.n));
+      const valid=target.filter(x=>x.n).length||1;
+      const hits=target.filter((x,k)=>x.n&&marks[k]).length;
+      const score=hits/valid;
+      if(!best||score>best.score)best={score,marks,raw:t};
+    });
+    const pct=Math.round(best.score*100),good=best.score>=.75;
+    document.getElementById("ph").innerHTML=target.map((x,k)=>`<span class="w ${best.marks[k]?"ok":"no"}">${esc(x.w)}</span>`).join(" ");
+    result(good,(good?`Ótima pronúncia (${pct}%)! `:`Precisão: ${pct}%. As palavras em vermelho não foram entendidas. `)+`Ouvi: “${esc(best.raw)}”.`);
+  };
+  rec.onerror=err=>{
+    got=true;
+    mic.disabled=false;mic.textContent="🎤 Falar agora";
+    const m={"not-allowed":"Permissão de microfone negada. Libere o microfone nas configurações do navegador e abra a página em uma aba nova.","no-speech":"Não ouvi nada. Fale mais perto do microfone.","audio-capture":"Nenhum microfone encontrado.","network":"Sem conexão para o reconhecimento de voz."};
+    document.getElementById("fb").textContent=m[err.error]||"Não consegui ouvir. Tente de novo.";
+  };
+  rec.onend=()=>{rec=null;if(!got){mic.disabled=false;mic.textContent="🎤 Falar agora"}};
+  try{rec.start()}catch(e){mic.disabled=false;mic.textContent="🎤 Falar agora"}
+}
 
-    function hdr() {
-      return `
-        <div class="top">
-          <b>🎤 English Quest · Fala</b>
-          <span class="pill">${currentLv}</span>
-        </div>
-        <div class="card" style="padding:12px 14px">
-          <small>Escolha o nível</small>
-          <div class="lv">
-            ${LV.map(l => `<button class="${l === currentLv ? "on" : ""}" onclick="selectLv('${l}')">${l}</button>`).join("")}
-          </div>
-        </div>
-      `;
-    }
-
-    function speakText(text, rate = 0.95) {
-      try {
-        speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = "en-US";
-        u.rate = rate;
-        speechSynthesis.speak(u);
-      } catch (e) {}
-    }
-
-    function render() {
-      if (idx >= list.length) {
-        $.innerHTML = hdr() + `
-          <div class="card" style="text-align:center">
-            <h1>🎉 Sessão concluída!</h1>
-            <p class="phrase">${okCount}/${list.length} frases</p>
-            <small>Nível ${currentLv} finalizado.</small>
-            <button class="next" onclick="selectLv('${currentLv}')">Praticar novamente</button>
-          </div>
-        `;
-        return;
-      }
-
-      const [en, pt, tip] = list[idx];
-      const pct = (idx / list.length) * 100;
-
-      $.innerHTML = hdr() + `
-        <div class="bar"><i style="width:${pct}%"></i></div>
-        <div class="card">
-          <small>Frase ${idx + 1} de ${list.length}</small>
-          <div class="phrase">${en}</div>
-          <div class="ipa">${pt}${tip ? ` · <i>${tip}</i>` : ""}</div>
-
-          <div class="row">
-            <button class="opt" id="hear">🔊 Ouvir</button>
-            <button class="opt" id="hearSlow">🐢 Lento</button>
-          </div>
-
-          ${hasSR
-            ? `<button class="opt pr" id="mic">🎤 Falar agora</button>`
-            : `<div class="row">
-                 <button class="opt ok" id="selfOk">✅ Consegui falar</button>
-                 <button class="opt" id="selfNo">🔁 Preciso praticar</button>
-               </div>`
-          }
-
-          <div id="fb" class="fb">Ouça a frase e depois clique em <b>Falar agora</b>.</div>
-        </div>
-      `;
-
-      document.getElementById("hear").onclick = () => speakText(en, 0.95);
-      document.getElementById("hearSlow").onclick = () => speakText(en, 0.72);
-
-      const fb = document.getElementById("fb");
-      const finish = (good, msg) => {
-        if (good) okCount++;
-        const micBtn = document.getElementById("mic");
-        if (micBtn) micBtn.disabled = true;
-        fb.innerHTML = `${good ? "✅" : "⚠️"} ${msg}<button class="next" id="nxt">Continuar</button>`;
-        document.getElementById("nxt").onclick = () => { idx++; render(); };
-      };
-
-      if (hasSR) {
-        const micBtn = document.getElementById("mic");
-        micBtn.onclick = () => {
-          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-          rec = new SR();
-          rec.lang = "en-US";
-          rec.interimResults = false;
-          rec.maxAlternatives = 1;
-          micBtn.textContent = "🎧 Ouvindo...";
-          micBtn.disabled = true;
-
-          rec.onresult = e => {
-            const heardRaw = e.results[0][0].transcript;
-            const heard = norm(heardRaw);
-            const target = norm(en);
-            const hits = target.filter(w => heard.includes(w)).length;
-            const score = target.length ? hits / target.length : 0;
-            const pctScore = Math.round(score * 100);
-            finish(
-              score >= 0.75,
-              score >= 0.75
-                ? `Ótima pronúncia (${pctScore}%)! Ouvi: “${heardRaw}”.`
-                : `Precisão: ${pctScore}%. Ouvi: “${heardRaw}”. Tente novamente se quiser!`
-            );
-          };
-
-          rec.onerror = err => {
-            micBtn.disabled = false;
-            micBtn.textContent = "🎤 Falar agora";
-            fb.textContent = err.error === "not-allowed"
-              ? "Permissão de microfone negada. Libere o microfone no navegador."
-              : "Não consegui ouvir. Tente falar mais perto do microfone.";
-          };
-
-          rec.onend = () => { rec = null; };
-          rec.start();
-        };
-      } else {
-        document.getElementById("selfOk").onclick = () => finish(true, "Excelente! Continue praticando.");
-        document.getElementById("selfNo").onclick = () => finish(false, "Sem problemas, tente ouvir devagar e repetir.");
-      }
-    }
-
-    list = buildList(currentLv);
-    render();
-  </script>
+selectLv(lvNow);
+</script>
 </body>
 </html>
