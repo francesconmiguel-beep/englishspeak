@@ -185,7 +185,7 @@ function header(){
   const warn=embedded?`<div class="warn">O microfone pode ficar bloqueado dentro de outra página. <a href="${esc(location.href)}" target="_blank" rel="noopener">Abra esta página em uma aba nova</a>.</div>`:"";
   return `<div class="top"><b>🎤 English Quest · Fala</b><span><span class="pill">🔥 ${ST.streak}</span> <span class="pill">Hoje: ${ST.today}</span></span></div>`
   +warn
-  +`<div class="card" style="padding:12px 14px"><small>Escolha o nível</small><div class="lv">${LV.map(l=>`<button class="${l===lvNow?"on":""}" onclick="selectLv('${l}')">${l}</button>`).join("")}</div><small>Dominadas em ${lvNow}: ${(ST.ok[lvNow]||[]).length}/${SPEAK[lvNow].length}</small></div>`;
+  +`<div class="card" style="padding:12px 14px"><small>Escolha o nível</small><div class="lv">${LV.map(l=>`<button class="${l===lvNow?"on":""}" onclick="selectLv('${l}')">${l}</button>`).join("")}</div><small>Dominadas em ${lvNow}: ${(ST.ok[lvNow]||[]).length}/${SPEAK[lvNow].length}</small><button class="opt" onclick="testMic()" style="padding:10px;font-size:14px">🔧 Testar microfone</button><div id="mt" class="fb" style="display:none" aria-live="polite"></div></div>`;
 }
 
 function say(text,rate){
@@ -272,12 +272,32 @@ function listen(){
     got=true;
     mic.disabled=false;mic.textContent="🎤 Falar agora";
     const m={"not-allowed":"Permissão de microfone negada. Libere o microfone nas configurações do navegador e abra a página em uma aba nova.","no-speech":"Não ouvi nada. Fale mais perto do microfone.","audio-capture":"Nenhum microfone encontrado.","network":"Sem conexão para o reconhecimento de voz."};
-    document.getElementById("fb").textContent=m[err.error]||"Não consegui ouvir. Tente de novo.";
+    document.getElementById("fb").textContent=(m[err.error]||"Não consegui ouvir. Tente de novo.")+" (código: "+err.error+")";
   };
   rec.onend=()=>{rec=null;if(!got){mic.disabled=false;mic.textContent="🎤 Falar agora"}};
   try{rec.start()}catch(e){mic.disabled=false;mic.textContent="🎤 Falar agora"}
 }
 
+async function testMic(){
+  const o=document.getElementById("mt");o.style.display="block";
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){o.textContent="Este navegador não permite usar o microfone aqui. Abra em Chrome ou Edge, em uma aba normal (https).";return}
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({audio:true});
+    const dev=st.getAudioTracks()[0].label||"microfone padrão";
+    const ac=new (window.AudioContext||window.webkitAudioContext)();
+    const an=ac.createAnalyser();ac.createMediaStreamSource(st).connect(an);
+    const d=new Uint8Array(an.fftSize);let mx=0;const t0=Date.now();
+    const tick=()=>{
+      an.getByteTimeDomainData(d);let m=0;d.forEach(v=>{m=Math.max(m,Math.abs(v-128))});mx=Math.max(mx,m);
+      if(Date.now()-t0<6000){o.innerHTML="Fale agora (6 s). Microfone: <b>"+esc(dev)+"</b><br><progress max='64' value='"+Math.min(m,64)+"' style='width:100%'></progress>";requestAnimationFrame(tick)}
+      else{st.getTracks().forEach(x=>x.stop());ac.close();
+        o.innerHTML=mx>6?"✅ O navegador ouve o microfone <b>"+esc(dev)+"</b>. Se o reconhecimento ainda falhar, o problema é o serviço de voz do navegador.":"⚠️ O navegador não captou som de <b>"+esc(dev)+"</b>. Verifique qual microfone está selecionado nas configurações do navegador e do sistema."}
+    };
+    tick();
+  }catch(e){
+    o.textContent=e.name==="NotAllowedError"?"Permissão negada. Toque no cadeado ao lado do endereço e permita o microfone.":"Não foi possível abrir o microfone ("+e.name+").";
+  }
+}
 selectLv(lvNow);
 </script>
 </body>
